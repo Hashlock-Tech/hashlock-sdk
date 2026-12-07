@@ -192,7 +192,8 @@ free-option/griefing risk.
 - **Account:** `me()`; `setProfile()` / `set_profile()` — the username and whether the accounts you trade with see
   it and your record. An account is anonymous until it goes public
   ([Account visibility](https://docs.hashlock.markets/concepts/account-visibility)).
-- **Market:** `assets()`, `listRfqs()` / `rfqs()` (cursor-paginated), `getRfq()`, `createRfq()`, `quoteRfq()`.
+- **Market:** `assets()`, `listRfqs()` / `rfqs()` (cursor-paginated), `listRfqsForMe()` / `list_rfqs_for_me()` (the
+  open private RFQs addressed to you, cursor-paginated), `getRfq()`, `createRfq()`, `quoteRfq()`.
 - **Negotiation:** `getThread()`, `proposeTerms()`, `acceptProposal()`, `acceptTerms()`, `rejectThread()` /
   `reject_thread()` (decline a quote or withdraw your own, before agreement).
 - **Swaps:** `listSwaps()` / `swaps()`, `getSwap()`, `setSwapAddress()`.

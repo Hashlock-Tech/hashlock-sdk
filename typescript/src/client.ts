@@ -83,6 +83,14 @@ export class HashlockClient {
   rfqs(params: { baseAssetId?: string; quoteAssetId?: string; direction?: string; limit?: number } = {}): AsyncGenerator<Rfq> {
     return this.iterate<Rfq>('/rfqs', 'rfqs', params);
   }
+  /**
+   * One page of the open private RFQs addressed to you, newest first: direct offers to your account (`forYou`, with the
+   * sender in `from`) and orders to a wallet on your account. They are never on {@link listRfqs}. A direct offer you have
+   * not answered has no thread, so {@link rejectThread} cannot decline it yet: decline it on the site, or let it expire.
+   */
+  listRfqsForMe(params: { limit?: number; cursor?: string } = {}): Promise<Page<Rfq>> {
+    return this.page<Rfq>('/rfqs/for-me', 'rfqs', params);
+  }
   async getRfq(id: string): Promise<Rfq> {
     return (await this.request<{ rfq: Rfq }>(`/rfqs/${id}`)).rfq;
   }

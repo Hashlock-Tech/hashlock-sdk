@@ -74,6 +74,16 @@ class HashlockClient:
         """Iterate the whole order book, following the cursor automatically."""
         yield from self._paginate(self.list_rfqs, params)
 
+    def list_rfqs_for_me(self, **params: Any) -> dict[str, Any]:
+        """One page of the open private RFQs addressed to you, newest first: ``{"items": [...], "next_cursor": str | None}``.
+
+        Direct offers to your account (``forYou``, with the sender in ``from``) and orders to a wallet on your account;
+        they are never on :meth:`list_rfqs`. A direct offer you have not answered has no thread, so
+        :meth:`reject_thread` cannot decline it yet: decline it on the site, or let it expire. Query params: limit, cursor.
+        """
+        r = self._request("GET", "/rfqs/for-me", params=_camel(params))
+        return {"items": r.get("rfqs", []), "next_cursor": r.get("nextCursor")}
+
     def get_rfq(self, rfq_id: str) -> dict[str, Any]:
         return self._request("GET", f"/rfqs/{rfq_id}")["rfq"]
 

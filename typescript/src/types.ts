@@ -44,6 +44,25 @@ export interface Rfq {
   creatorId?: string;
   createdAt?: string;
   expiresAt?: string;
+  /** Set on a direct offer to your account. Its recipient's {@link HashlockClient.rejectThread} declines it for good. */
+  forYou?: true;
+  /** On a direct offer to you: the sender's public name (null while it hides it), its picture, and its record beside that name. */
+  from?: { name: string | null; picture: Picture | null; stats: Reputation | null } | null;
+}
+
+/** An account's picture: a generated style from a seed, or its own photo. */
+export type Picture = { style: string; seed: string } | { photo: string };
+
+/** An account's record over all its swaps. Times are in seconds; `since` is the month it started trading. */
+export interface Reputation {
+  swaps: number;
+  deals: number;
+  walkedAway: number;
+  fundSeconds: number | null;
+  revealSeconds: number | null;
+  fundSamples: number;
+  revealSamples: number;
+  since: string | null;
 }
 
 export interface CreateRfqInput {

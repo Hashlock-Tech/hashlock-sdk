@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { HashlockClient } from './client.js';
-import type { BtcPresignBuild, SettlementBuild } from './types.js';
+import type { BtcPresignBuild, Rfq, SettlementBuild } from './types.js';
 
 /**
  * The settlement builds, as /v1 really answers them — these four objects are the shapes copied from
@@ -147,6 +147,26 @@ describe('setProfile', () => {
     expect(sent.map((s) => `${s.method} ${s.url}`)).toEqual(Array(3).fill('PATCH https://api.example/v1/me/profile'));
     expect(sent.map((s) => JSON.parse(s.body))).toEqual([{ handle: 'my_desk', handlePublic: true }, { handle: null }, { handlePublic: false }]);
     expect(sent[0]!.key).toBe('k1');
+  });
+});
+
+describe('listRfqsForMe', () => {
+  it('GETs /rfqs/for-me with the page params and returns the page', async () => {
+    const urls: string[] = [];
+    const offer: Rfq = {
+      id: 'r1', direction: 'sell_base', baseAssetId: 'btc', baseAmount: '100000', quoteAssetId: 'usdt', status: 'open', visibility: 'private',
+      forYou: true, from: { name: 'desk_a', picture: { style: 'glass', seed: 's' }, stats: null },
+    };
+    const client = new HashlockClient({
+      apiKey: 'hk_test_x',
+      baseUrl: 'https://api.example/v1',
+      fetch: (async (url: string) => {
+        urls.push(url);
+        return new Response(JSON.stringify({ rfqs: [offer], nextCursor: 'c2' }));
+      }) as typeof fetch,
+    });
+    expect(await client.listRfqsForMe({ limit: 5, cursor: 'c1' })).toEqual({ items: [offer], nextCursor: 'c2' });
+    expect(urls).toEqual(['https://api.example/v1/rfqs/for-me?limit=5&cursor=c1']);
   });
 });
 
