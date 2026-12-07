@@ -149,3 +149,19 @@ describe('setProfile', () => {
     expect(sent[0]!.key).toBe('k1');
   });
 });
+
+describe('rejectThread', () => {
+  it('POSTs /threads/:id/reject with no body and returns the RFQ id', async () => {
+    const sent: Array<{ url: string; method: string; body?: string }> = [];
+    const client = new HashlockClient({
+      apiKey: 'hk_test_x',
+      baseUrl: 'https://api.example/v1',
+      fetch: (async (url: string, init: RequestInit) => {
+        sent.push({ url, method: init.method!, body: init.body as string | undefined });
+        return new Response(JSON.stringify({ rfqId: 'r1' }));
+      }) as typeof fetch,
+    });
+    expect(await client.rejectThread('t1')).toEqual({ rfqId: 'r1' });
+    expect(sent).toEqual([{ url: 'https://api.example/v1/threads/t1/reject', method: 'POST', body: undefined }]);
+  });
+});

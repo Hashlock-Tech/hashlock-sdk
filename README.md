@@ -193,7 +193,8 @@ free-option/griefing risk.
   it and your record. An account is anonymous until it goes public
   ([Account visibility](https://docs.hashlock.markets/concepts/account-visibility)).
 - **Market:** `assets()`, `listRfqs()` / `rfqs()` (cursor-paginated), `getRfq()`, `createRfq()`, `quoteRfq()`.
-- **Negotiation:** `getThread()`, `proposeTerms()`, `acceptProposal()`, `acceptTerms()`.
+- **Negotiation:** `getThread()`, `proposeTerms()`, `acceptProposal()`, `acceptTerms()`, `rejectThread()` /
+  `reject_thread()` (decline a quote or withdraw your own, before agreement).
 - **Swaps:** `listSwaps()` / `swaps()`, `getSwap()`, `setSwapAddress()`.
 - **Settlement (unsigned):** `buildFund()`, `buildClaim()`, `buildRefund()`, `broadcast()`; Bitcoin pre-signing:
   `buildPresign()`, `storePresign()`.

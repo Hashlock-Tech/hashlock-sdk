@@ -136,6 +136,16 @@ export class HashlockClient {
   acceptTerms(threadId: string, opts: { quoteAmount: string; hashlock?: string }): Promise<{ thread: Thread; swap?: Swap }> {
     return this.request(`/threads/${threadId}/accept`, { method: 'POST', body: opts });
   }
+  /**
+   * End a negotiation before agreement: the requester declines the maker's quote, or the maker withdraws its own. The
+   * thread, its messages and the quote are deleted, the RFQ reopens when no other negotiation on it remains, and the
+   * other side gets `thread.closed`. On a direct offer (`forYou`), its recipient calling this declines the offer itself,
+   * for good: the RFQ becomes `declined`, the thread is closed, not deleted, and nothing reopens — to change your price
+   * there, quote again instead. Refused (400) once agreed or closed, or when you are not a party.
+   */
+  rejectThread(threadId: string): Promise<{ rfqId: string }> {
+    return this.request(`/threads/${threadId}/reject`, { method: 'POST' });
+  }
 
   // ── swaps ─────────────────────────────────────────────────────────────────────
   listSwaps(params: { limit?: number; cursor?: string } = {}): Promise<Page<Swap>> {

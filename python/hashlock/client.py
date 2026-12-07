@@ -161,6 +161,15 @@ class HashlockClient:
             body["hashlock"] = hashlock
         return self._request("POST", f"/threads/{thread_id}/accept", json=body)
 
+    def reject_thread(self, thread_id: str) -> dict[str, Any]:
+        """End a negotiation before agreement: the requester declines the maker's quote, or the maker withdraws its
+        own. The thread, its messages and the quote are deleted, the RFQ reopens when no other negotiation on it
+        remains, and the other side gets ``thread.closed``. On a direct offer (``forYou``), its recipient calling this
+        declines the offer itself, for good: the RFQ becomes ``declined``, the thread is closed, not deleted, and
+        nothing reopens — to change your price there, quote again instead. Refused (400) once agreed or closed, or
+        when you are not a party. Returns ``{"rfqId": ...}``."""
+        return self._request("POST", f"/threads/{thread_id}/reject")
+
     # ── swaps ─────────────────────────────────────────────────────────────────────
     def list_swaps(self, **params: Any) -> dict[str, Any]:
         r = self._request("GET", "/swaps", params=_camel(params))
