@@ -1,5 +1,6 @@
 // Maker feed over WebSocket (/v1/ws). Authenticate with an API key that has the `maker` scope, receive a
-// snapshot of the public order book, then a live stream of quotable RFQs; submit quotes on the same socket.
+// snapshot (the public order book, up to 100, then the open private RFQs addressed to you, up to 100; page further with
+// listRfqs / listRfqsForMe), then a live stream of quotable RFQs; submit quotes on the same socket.
 // Uses the global WebSocket (Node 22+, browsers, edge). In older Node, pass one via `options.WebSocket`.
 
 import type { Rfq } from './types.js';

@@ -1,7 +1,8 @@
 """Maker feed over WebSocket (/v1/ws), using the ``websockets`` library (async).
 
-Authenticate with an API key that has the ``maker`` scope, receive a snapshot of the public order book,
-then a live stream of quotable RFQs; submit quotes on the same socket.
+Authenticate with an API key that has the ``maker`` scope, receive a snapshot (the public order book, up to
+100, then the open private RFQs addressed to you, up to 100; page further with ``list_rfqs`` /
+``list_rfqs_for_me``), then a live stream of quotable RFQs; submit quotes on the same socket.
 """
 from __future__ import annotations
 
