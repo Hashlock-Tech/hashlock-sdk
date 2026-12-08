@@ -78,6 +78,7 @@ export interface CreateRfqInput {
   targetAddress?: string;
 }
 
+/** The other party's ids here (`makerId`, `takerId`, `pendingBy`) are an alias for this deal; yours is your own id. */
 export interface Thread {
   id: string;
   rfqId: string;
@@ -103,6 +104,8 @@ export interface FundOutpoint {
   value: number;
 }
 
+/** The other party's ids here (`makerId`, `takerId`, `initiatorUserId`) are an alias for this deal; yours is your own
+ *  id, so compare with `me()` to tell your side. */
 export interface Swap {
   id: string;
   threadId: string;
@@ -281,9 +284,16 @@ export interface Webhook {
 }
 export type WebhookEvent =
   | 'quote.created'
+  | 'proposal.created'
+  | 'terms.accepted'
+  | 'message.created'
+  | 'rfq.expired'
   | 'rfq.declined'
+  | 'thread.closed'
+  | 'thread.reopened'
   | 'swap.agreed'
   | 'swap.funded'
   | 'secret.revealed'
   | 'swap.settled'
-  | 'swap.refunded';
+  | 'swap.refunded'
+  | 'swap.half_settled';
