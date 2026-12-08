@@ -193,7 +193,9 @@ free-option/griefing risk.
   it and your record. An account is anonymous until it goes public
   ([Account visibility](https://docs.hashlock.markets/concepts/account-visibility)).
 - **Market:** `assets()`, `listRfqs()` / `rfqs()` (cursor-paginated), `listRfqsForMe()` / `list_rfqs_for_me()` (the
-  open private RFQs addressed to you, cursor-paginated), `getRfq()`, `createRfq()`, `quoteRfq()`.
+  open private RFQs addressed to you, cursor-paginated), `declineOffer()` / `decline_offer()` (turn a direct offer to
+  you down for good, answered or not: it becomes `declined` and its sender gets `rfq.declined`), `getRfq()`,
+  `createRfq()`, `quoteRfq()`.
 - **Negotiation:** `getThread()`, `proposeTerms()`, `acceptProposal()`, `acceptTerms()`, `rejectThread()` /
   `reject_thread()` (decline a quote or withdraw your own, before agreement).
 - **Swaps:** `listSwaps()` / `swaps()`, `getSwap()`, `setSwapAddress()`.

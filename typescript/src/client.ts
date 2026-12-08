@@ -85,14 +85,23 @@ export class HashlockClient {
   }
   /**
    * One page of the open private RFQs addressed to you, newest first: direct offers to your account (`forYou`, with the
-   * sender in `from`) and orders to a wallet on your account. They are never on {@link listRfqs}. A direct offer you have
-   * not answered has no thread, so {@link rejectThread} cannot decline it yet: decline it on the site, or let it expire.
+   * sender in `from`) and orders to a wallet on your account. They are never on {@link listRfqs}. Turn a direct offer
+   * down with {@link declineOffer}.
    */
   listRfqsForMe(params: { limit?: number; cursor?: string } = {}): Promise<Page<Rfq>> {
     return this.page<Rfq>('/rfqs/for-me', 'rfqs', params);
   }
   async getRfq(id: string): Promise<Rfq> {
     return (await this.request<{ rfq: Rfq }>(`/rfqs/${id}`)).rfq;
+  }
+  /**
+   * Decline a direct offer to you (`forYou`), answered or not, for good: the RFQ becomes `declined`, any negotiation on it
+   * closes, and its sender gets `rfq.declined`. Declining it again returns the same RFQ. Requires the `maker` scope (403
+   * without it). Refused (400) when the offer is not for you, has expired, or is no longer open (its sender cancelled it,
+   * or it became a deal).
+   */
+  async declineOffer(rfqId: string): Promise<Rfq> {
+    return (await this.request<{ rfq: Rfq }>(`/rfqs/${rfqId}/decline`, { method: 'POST' })).rfq;
   }
   /** Create an RFQ (requires the `taker` scope). */
   async createRfq(input: CreateRfqInput, idempotencyKey?: string): Promise<Rfq> {

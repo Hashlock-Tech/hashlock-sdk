@@ -78,14 +78,20 @@ class HashlockClient:
         """One page of the open private RFQs addressed to you, newest first: ``{"items": [...], "next_cursor": str | None}``.
 
         Direct offers to your account (``forYou``, with the sender in ``from``) and orders to a wallet on your account;
-        they are never on :meth:`list_rfqs`. A direct offer you have not answered has no thread, so
-        :meth:`reject_thread` cannot decline it yet: decline it on the site, or let it expire. Query params: limit, cursor.
+        they are never on :meth:`list_rfqs`. Turn a direct offer down with :meth:`decline_offer`. Query params: limit, cursor.
         """
         r = self._request("GET", "/rfqs/for-me", params=_camel(params))
         return {"items": r.get("rfqs", []), "next_cursor": r.get("nextCursor")}
 
     def get_rfq(self, rfq_id: str) -> dict[str, Any]:
         return self._request("GET", f"/rfqs/{rfq_id}")["rfq"]
+
+    def decline_offer(self, rfq_id: str) -> dict[str, Any]:
+        """Decline a direct offer to you (``forYou``), answered or not, for good: the RFQ becomes ``declined``, any
+        negotiation on it closes, and its sender gets ``rfq.declined``. Declining it again returns the same RFQ.
+        Requires the ``maker`` scope (403 without it). Refused (400) when the offer is not for you, has expired, or is
+        no longer open (its sender cancelled it, or it became a deal). Returns the RFQ."""
+        return self._request("POST", f"/rfqs/{rfq_id}/decline")["rfq"]
 
     def create_rfq(
         self,

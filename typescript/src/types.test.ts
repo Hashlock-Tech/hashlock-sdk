@@ -185,3 +185,23 @@ describe('rejectThread', () => {
     expect(sent).toEqual([{ url: 'https://api.example/v1/threads/t1/reject', method: 'POST', body: undefined }]);
   });
 });
+
+describe('declineOffer', () => {
+  it('POSTs /rfqs/:id/decline with no body and returns the declined RFQ', async () => {
+    const sent: Array<{ url: string; method: string; body?: string }> = [];
+    const declined: Rfq = {
+      id: 'r1', direction: 'sell_base', baseAssetId: 'btc', baseAmount: '100000', quoteAssetId: 'usdt', status: 'declined', visibility: 'private',
+      forYou: true,
+    };
+    const client = new HashlockClient({
+      apiKey: 'hk_test_x',
+      baseUrl: 'https://api.example/v1',
+      fetch: (async (url: string, init: RequestInit) => {
+        sent.push({ url, method: init.method!, body: init.body as string | undefined });
+        return new Response(JSON.stringify({ rfq: declined }));
+      }) as typeof fetch,
+    });
+    expect(await client.declineOffer('r1')).toEqual(declined);
+    expect(sent).toEqual([{ url: 'https://api.example/v1/rfqs/r1/decline', method: 'POST', body: undefined }]);
+  });
+});
